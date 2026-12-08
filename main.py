@@ -16,13 +16,14 @@ LINE = (
 )
 
 OUTPUT_PATH = Path("/output/entry.txt")
+MAX_LEN = 120  # bounty cap: the advice line must be 1-120 characters
 
 
 def main() -> None:
     # The bounty caps the line at 120 characters; keep the check
     # next to the value it guards so a future edit cannot drift.
     text = LINE.strip()
-    if not 1 <= len(text) <= 120:
+    if not 1 <= len(text) <= MAX_LEN:
         raise ValueError(
             f"entry must be 1-120 characters, got {len(text)}"
         )
